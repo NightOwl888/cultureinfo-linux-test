@@ -1,0 +1,73 @@
+name: CultureInfo Linux Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  baseline:
+    name: Baseline Ubuntu
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run baseline
+        run: dotnet run
+
+  no-locale-env:
+    name: No Locale Environment Variables
+    runs-on: ubuntu-latest
+
+    env:
+      LANG: ""
+      LC_ALL: ""
+      LANGUAGE: ""
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run without locale env vars
+        run: dotnet run
+
+  invariant-mode:
+    name: Invariant Globalization Mode
+    runs-on: ubuntu-latest
+
+    env:
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run invariant mode
+        run: dotnet run
+
+  explicit-en-us:
+    name: Explicit en_US.UTF-8
+    runs-on: ubuntu-latest
+
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Run explicit en_US
+        run: dotnet run
